@@ -1,0 +1,129 @@
+# Ejemplos de Peticiones - API de Animales
+
+## 1. LOGIN
+### Obtener Token JWT
+
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+---
+
+## 2. LISTAR TODOS LOS ANIMALES
+
+GET http://localhost:3000/api/animals
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+---
+
+## 3. CREAR UN ANIMAL
+
+POST http://localhost:3000/api/animals
+Content-Type: application/json
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+{
+  "nombre": "Max",
+  "raza": "Labrador",
+  "descripcion": "Perro muy amigable y juguetón",
+  "urlImagen": "https://images.dog.ceo/breeds/labrador/n02099712_1234.jpg",
+  "peso": 30.5,
+  "altura": 60,
+  "edad": 3,
+  "habitat": "terrestre",
+  "especie": "Canis lupus familiaris"
+}
+
+---
+
+## 4. CREAR OTRO ANIMAL (Gato)
+
+POST http://localhost:3000/api/animals
+Content-Type: application/json
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+{
+  "nombre": "Luna",
+  "raza": "Gato Persa",
+  "descripcion": "Gata muy tranquila y elegante",
+  "urlImagen": "https://cataas.com/cat",
+  "peso": 4.5,
+  "altura": 25,
+  "edad": 2,
+  "habitat": "terrestre",
+  "especie": "Felis catus"
+}
+
+---
+
+## 5. CREAR ANIMAL ACUÁTICO (Delfín)
+
+POST http://localhost:3000/api/animals
+Content-Type: application/json
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+{
+  "nombre": "Flipper",
+  "raza": "Delfín Nariz de Botella",
+  "descripcion": "Delfín inteligente y sociable",
+  "urlImagen": "https://example.com/dolphin.jpg",
+  "peso": 150,
+  "altura": 250,
+  "edad": 8,
+  "habitat": "acuático",
+  "especie": "Tursiops truncatus"
+}
+
+---
+
+## 6. OBTENER UN ANIMAL POR ID
+
+GET http://localhost:3000/api/animals/{ID_DEL_ANIMAL}
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+---
+
+## 7. ACTUALIZAR UN ANIMAL
+
+PUT http://localhost:3000/api/animals/{ID_DEL_ANIMAL}
+Content-Type: application/json
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+{
+  "peso": 32,
+  "descripcion": "Perro muy amigable, juguetón y extremadamente fiel"
+}
+
+---
+
+## 8. ELIMINAR UN ANIMAL
+
+DELETE http://localhost:3000/api/animals/{ID_DEL_ANIMAL}
+Authorization: Bearer {TU_TOKEN_AQUI}
+
+---
+
+## NOTAS IMPORTANTES:
+
+1. Primero debes hacer LOGIN para obtener el token
+2. Copia el token de la respuesta del login
+3. Reemplaza {TU_TOKEN_AQUI} con el token que obtuviste
+4. El token expira en 1 hora
+5. Para las rutas que usan {ID_DEL_ANIMAL}, reemplaza con un ID real de MongoDB
+
+## Ejemplo de respuesta de LOGIN exitoso:
+```json
+{
+  "success": true,
+  "message": "Login exitoso",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwibG9naW5UaW1lIjoiMjAyNC0wMS0wMVQxMjowMDowMC4wMDBaIiwiaWF0IjoxNzA0MTA0NDAwLCJleHAiOjE3MDQxMDgwMDB9.xxxxx",
+  "expiresIn": "1h",
+  "user": {
+    "username": "admin"
+  }
+}
+```

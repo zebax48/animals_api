@@ -1,0 +1,169 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "API Animales - TdeA",
+  "dateExported": "2025-10-28",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "Auth",
+      "requests": [
+        {
+          "name": "Login",
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{  "username": "admin",  "password": "admin123"}"
+          },
+          "tests": []
+        }
+      ]
+    },
+    {
+      "name": "Animals - CRUD",
+      "requests": [
+        {
+          "name": "1. Listar Todos los Animales",
+          "method": "GET",
+          "url": "http://localhost:3000/api/animals",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "tests": []
+        },
+        {
+          "name": "2. Obtener Animal por ID",
+          "method": "GET",
+          "url": "http://localhost:3000/api/animals/{{animalId}}",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "tests": []
+        },
+        {
+          "name": "3. Crear Animal - Perro",
+          "method": "POST",
+          "url": "http://localhost:3000/api/animals",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{  "nombre": "Max",  "raza": "Labrador",  "descripcion": "Perro muy amigable y juguetón",  "urlImagen": "https://images.dog.ceo/breeds/labrador/n02099712_1234.jpg",  "peso": 30.5,  "altura": 60,  "edad": 3,  "habitat": "terrestre",  "especie": "Canis lupus familiaris"}"
+          },
+          "tests": []
+        },
+        {
+          "name": "4. Crear Animal - Gato",
+          "method": "POST",
+          "url": "http://localhost:3000/api/animals",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{  "nombre": "Luna",  "raza": "Gato Persa",  "descripcion": "Gata muy tranquila y elegante",  "urlImagen": "https://cataas.com/cat",  "peso": 4.5,  "altura": 25,  "edad": 2,  "habitat": "terrestre",  "especie": "Felis catus"}"
+          },
+          "tests": []
+        },
+        {
+          "name": "5. Crear Animal - Delfín",
+          "method": "POST",
+          "url": "http://localhost:3000/api/animals",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{  "nombre": "Flipper",  "raza": "Delfín Nariz de Botella",  "descripcion": "Delfín inteligente y sociable",  "urlImagen": "https://example.com/dolphin.jpg",  "peso": 150,  "altura": 250,  "edad": 8,  "habitat": "acuático",  "especie": "Tursiops truncatus"}"
+          },
+          "tests": []
+        },
+        {
+          "name": "6. Actualizar Animal",
+          "method": "PUT",
+          "url": "http://localhost:3000/api/animals/{{animalId}}",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{  "peso": 32,  "descripcion": "Perro muy amigable, juguetón y extremadamente fiel"}"
+          },
+          "tests": []
+        },
+        {
+          "name": "7. Eliminar Animal",
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/animals/{{animalId}}",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "tests": []
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "Local",
+      "variables": [
+        {
+          "name": "baseUrl",
+          "value": "http://localhost:3000"
+        },
+        {
+          "name": "token",
+          "value": "TU_TOKEN_AQUI"
+        },
+        {
+          "name": "animalId",
+          "value": "ID_DEL_ANIMAL_AQUI"
+        }
+      ]
+    }
+  ]
+}
